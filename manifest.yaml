@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: sheetung
+  name: dingExpress
+  repository: 'https://github.com/sheetung/dingExpress'
+  version: 0.1.1
+  description:
+    en_US: Express information query and scheduled reminders
+    zh_Hans: 快递信息查询及定时提醒
+    th_TH: ข้อมูลการจัดส่งและการเตือนความจำตามกำหนดเวลา
+    vi_VN: Truy vấn thông tin vận chuyển và nhắc nhở theo lịch trình
+    es_ES: Consulta de información de envíos y recordatorios programados
+  label:
+    en_US: dingExpress
+    zh_Hans: 快递信息查询及定时提醒
+    th_TH: dingExpress
+    vi_VN: dingExpress
+    es_ES: dingExpress
+  icon: assets/icon.png
+spec:
+  config:
+  - name: api_key
+    type: string
+    label:
+      en_US: UAPI API Key
+      zh_Hans: UAPI API Key
+    required: true
+    default: ''
+    description:
+      en_US: API key for uapis.cn
+      zh_Hans: uapis.cn 的 API Key
+  - name: time_zone
+    type: string
+    label:
+      en_US: Time zone
+      zh_Hans: 时区
+    required: false
+    default: Asia/Shanghai
+  - name: enable_scheduled_reminders
+    type: boolean
+    label:
+      en_US: Enable scheduled reminders
+      zh_Hans: 是否启用定时提醒
+    required: false
+    default: true
+    description:
+      en_US: Enable or disable scheduled reminders for express deliveries based on
+        user queries. When enabled, the plugin will keep track of the express tracking
+        numbers queried by users and send reminder messages at the specified time
+        each day.
+      zh_Hans: 启用或禁用快递定时提醒,启用后会记录用户查询的快递单号，并在每天设定的时间发送提醒消息
+  - name: reminder_time
+    type: string
+    label:
+      en_US: Reminder time (HH:MM, 24-hour format)
+      zh_Hans: 提醒时间 (HH:MM, 24小时制)
+    required: false
+    default: 09:00
+    description:
+      en_US: Time for daily reminders (e.g., 09:00 for 9 AM)
+      zh_Hans: 每日提醒的时间 (例如，09:00表示上午9点)
+  components:
+    EventListener:
+      fromDirs:
+      - path: components/event_listener/
+execution:
+  python:
+    path: main.py
+    attr: dingExpress

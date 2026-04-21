@@ -1,0 +1,24 @@
+{
+  "name": "UAPI 快递查询",
+  "method": "GET",
+  "url": "https://uapis.cn/api/v1/misc/tracking/query",
+  "timeout": 15,
+  "headers": {
+    "User-Agent": "dingExpress/0.1"
+  },
+  "auth_headers": {
+    "Authorization": "Bearer {api_key}"
+  },
+  "params": {},
+  "tracking_number_param": "tracking_number",
+  "success_codes": [0, 200],
+  "response_paths": {
+    "data": ["data", "result"],
+    "carrier": ["carrier_name", "carrier_code", "data.company", "data.carrier", "data.expName", "company", "carrier", "expName"],
+    "status": ["tracks.0.context", "data.status", "data.state", "data.message", "status", "state", "message", "msg"],
+    "traces": ["tracks", "data.list", "data.traces", "data.route", "data.routes", "result.list", "result.traces"],
+    "trace_time": ["time", "datetime", "date", "ftime"],
+    "trace_text": ["context", "desc", "status", "message", "remark", "content"],
+    "trace_location": ["location", "area", "city"]
+  }
+}
