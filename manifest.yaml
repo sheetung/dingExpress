@@ -4,7 +4,7 @@ metadata:
   author: sheetung
   name: dingExpress
   repository: 'https://github.com/sheetung/dingExpress'
-  version: 0.1.1
+  version: 0.1.2
   description:
     en_US: Express information query and scheduled reminders
     zh_Hans: 快递信息查询及定时提醒

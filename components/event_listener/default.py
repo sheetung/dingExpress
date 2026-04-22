@@ -25,7 +25,7 @@ from storage import JsonTrackingStore
 
 class DefaultEventListener(EventListener):
     COMMAND = "/ddex"
-    DELIVERED_KEYWORDS = ["已签收", "签收", "派送成功", "已取件"]
+    DELIVERED_KEYWORDS = ["已签收", "签收", "派送成功", "已取件", "已领取", "已完成", "已送达"]
 
     async def initialize(self):
         await super().initialize()
