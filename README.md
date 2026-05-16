@@ -8,7 +8,7 @@ Express tracking query and scheduled reminder plugin.
 
 Install it from the LangBot plugin marketplace.
 
-Configure the `uapis` API key in the WebUI.
+Configure the [uapis](https://uapis.cn/console) API key in the WebUI.
 
 ## Usage
 
@@ -22,9 +22,7 @@ When `enable_scheduled_reminders` is enabled, the plugin checks all undelivered 
 
 ## API Provider
 
-The default provider is configured in `providers/uapis.json` and uses:
-
-`https://uapis.cn/api/v1/misc/tracking/query`
+The default provider is configured in `providers/uapis.json` 
 
 ## Feedback and Feature Requests
 

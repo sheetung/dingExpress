@@ -6,7 +6,7 @@
 
 通过LangBot插件市场安装使用
 
-通过webui配置`uapis`的请求APIKEY
+通过webui配置[申请方法uapis](https://uapis.cn/console)的请求APIKEY
 
 ## 用法
 
@@ -20,9 +20,8 @@
 
 ## API 供应商
 
-默认使用 `providers/uapis.json`，请求地址为：
+默认使用 `providers/uapis.json`，请求
 
-`https://uapis.cn/api/v1/misc/tracking/query`
 
 ## 问题反馈及功能开发
 
