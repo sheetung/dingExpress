@@ -11,11 +11,12 @@
   },
   "params": {},
   "tracking_number_param": "tracking_number",
+  "response_code_path": "code",
   "success_codes": [0, 200],
   "response_paths": {
     "data": ["data", "result"],
     "carrier": ["carrier_name", "carrier_code", "data.company", "data.carrier", "data.expName", "company", "carrier", "expName"],
-    "status": ["tracks.0.context", "data.status", "data.state", "data.message", "status", "state", "message", "msg"],
+    "status": ["status", "data.status", "data.state", "data.message", "tracks.0.context", "state", "message", "msg"],
     "traces": ["tracks", "data.list", "data.traces", "data.route", "data.routes", "result.list", "result.traces"],
     "trace_time": ["time", "datetime", "date", "ftime"],
     "trace_text": ["context", "desc", "status", "message", "remark", "content"],

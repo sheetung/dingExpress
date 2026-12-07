@@ -121,7 +121,8 @@ class HttpTrackingProvider:
 
     def _raise_for_api_error(self, payload: Dict[str, Any]) -> None:
         success_codes = set(self.config.get("success_codes", [0, 200]))
-        code = payload.get("code", payload.get("status"))
+        code_path = self.config.get("response_code_path")
+        code = self._get_path(payload, code_path) if code_path else payload.get("code", payload.get("status"))
         success = payload.get("success")
         if success is False:
             raise RuntimeError(str(payload.get("message") or payload.get("msg") or "快递 API 查询失败"))

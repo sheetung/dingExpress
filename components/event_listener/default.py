@@ -4,6 +4,7 @@ import os
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -38,7 +39,13 @@ class DefaultEventListener(EventListener):
         self.api_key = config.get("api_key", "")
         provider_config = os.path.join(PROJECT_ROOT, "providers", "uapis.json")
         self.provider = HttpTrackingProvider(provider_config, api_key=self.api_key)
-        self.store = JsonTrackingStore(os.path.join(PROJECT_ROOT, "data", "shipments.json"))
+        transfer_dir = os.environ.get("LANGBOT_PLUGIN_FILE_STORAGE_DIR")
+        data_dir = Path(PROJECT_ROOT) / "data"
+        if transfer_dir:
+            data_dir = Path(transfer_dir).parent / "data"
+        elif PROJECT_ROOT == "/plugin":
+            data_dir = Path("/data")
+        self.store = JsonTrackingStore(str(data_dir / "shipments.json"))
 
         self.scheduler = AsyncIOScheduler(timezone=pytz.timezone(self.time_zone))
         self._start_scheduler()

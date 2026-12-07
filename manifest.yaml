@@ -4,7 +4,7 @@ metadata:
   author: sheetung
   name: dingExpress
   repository: 'https://github.com/sheetung/dingExpress'
-  version: 0.1.2
+  version: 0.1.3
   description:
     en_US: Express information query and scheduled reminders
     zh_Hans: 快递信息查询及定时提醒
@@ -19,9 +19,11 @@ metadata:
     es_ES: dingExpress
   icon: assets/icon.png
 spec:
+  permissions:
+    capabilities: [bot.message.send]
   config:
   - name: api_key
-    type: string
+    type: secret
     label:
       en_US: UAPI API Key
       zh_Hans: UAPI API Key

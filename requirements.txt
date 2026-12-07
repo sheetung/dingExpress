@@ -1,4 +1,4 @@
 langbot-plugin
 aiohttp
-apscheduler
+apscheduler>=3.10,<4
 pytz
